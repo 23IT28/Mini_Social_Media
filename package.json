@@ -1,0 +1,16 @@
+{
+  "name": "twitt-app",
+  "version": "1.0.0",
+  "description": "A Twitter-like micro-blogging platform",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server --port=3000 --open=/index.html",
+    "dev": "live-server --port=3000 --open=/index.html"
+  },
+  "keywords": ["twitter", "microblogging", "social"],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

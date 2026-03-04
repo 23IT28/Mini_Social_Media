@@ -1,0 +1,103 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "John Smith",
+      "email": "john@example.com",
+      "username": "johnsmith",
+      "password": "password123",
+      "avatar": "JS",
+      "followers": [],
+      "following": [],
+      "posts": []
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe",
+      "email": "jane@example.com",
+      "username": "janedoe",
+      "password": "password123",
+      "avatar": "JD",
+      "followers": [],
+      "following": [],
+      "posts": []
+    },
+    {
+      "id": 3,
+      "name": "Alex Johnson",
+      "email": "alex@example.com",
+      "username": "alexj",
+      "password": "password123",
+      "avatar": "AJ",
+      "followers": [],
+      "following": [],
+      "posts": []
+    }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "userId": 2,
+      "content": "Just launched my new website! Built with React and Node.js. So excited to share it with everyone! #WebDevelopment #ReactJS",
+      "timestamp": "2h ago",
+      "media": null,
+      "likes": 89,
+      "comments": 24,
+      "retweets": 12
+    },
+    {
+      "id": 2,
+      "userId": 3,
+      "content": "Just completed a 10km run! Feeling great and energized for the day. #Fitness #Running",
+      "timestamp": "4h ago",
+      "media": null,
+      "likes": 127,
+      "comments": 42,
+      "retweets": 18
+    },
+    {
+      "id": 3,
+      "userId": 3,
+      "content": "Breaking: New AI model can generate realistic images from text descriptions. This could revolutionize content creation. #AI #Tech",
+      "timestamp": "6h ago",
+      "media": null,
+      "likes": 1200,
+      "comments": 156,
+      "retweets": 324
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "userId": 1,
+      "type": "like",
+      "fromUser": 2,
+      "content": "liked your post",
+      "timestamp": "10 minutes ago"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "type": "retweet",
+      "fromUser": 3,
+      "content": "retweeted your post",
+      "timestamp": "2 hours ago"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "type": "follow",
+      "fromUser": 3,
+      "content": "started following you",
+      "timestamp": "1 day ago"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "type": "comment",
+      "fromUser": 2,
+      "content": "commented on your post",
+      "timestamp": "2 days ago"
+    }
+  ]
+}

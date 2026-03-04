@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitt - Micro-blogging Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-container" id="auth-container">
+        <div class="auth-left">
+            <i class="fab fa-twitter"></i>
+            <h2>Welcome to Twitt</h2>
+            <p>Join the conversation, follow your interests, and connect with friends on Twitt.</p>
+        </div>
+        <div class="auth-right">
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="login-tab">Login</div>
+                <div class="auth-tab" id="signup-tab">Sign Up</div>
+            </div>
+            
+            <form class="auth-form" id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn">Log in</button>
+                <div class="auth-links">
+                    <a href="#" id="forgot-password">Forgot password?</a>
+                </div>
+            </form>
+            
+            <form class="auth-form" id="signup-form" style="display: none;">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-username">Username</label>
+                    <input type="text" id="signup-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                <button type="submit" class="btn">Sign up</button>
+            </form>
+        </div>
+    </div>
+    <div class="app-container" id="app-container">
+        <header class="header">
+            <div class="container header-content">
+                <div class="logo">
+                    <i class="fab fa-twitter"></i>
+                </div>
+                <div class="nav-links">
+                    <a href="#" class="nav-link" data-page="home">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="#" class="nav-link" data-page="search">
+                        <i class="fas fa-search"></i> Search
+                    </a>
+                    <a href="#" class="nav-link" data-page="notifications">
+                        <i class="fas fa-bell"></i> Notifications
+                    </a>
+                    <a href="#" class="nav-link" data-page="messages">
+                        <i class="fas fa-envelope"></i> Messages
+                    </a>
+                    <div class="user-profile" id="user-profile">
+                        <div class="user-avatar" id="user-avatar">U</div>
+                        <span id="username-display">Username</span>
+                    </div>
+                    <a href="#" class="nav-link" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </header>
+        <div class="container">
+            <div class="main-content" id="home-page">
+                <div class="sidebar">
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar" id="profile-avatar">U</div>
+                            <div class="profile-info">
+                                <h3 id="profile-name">User Name</h3>
+                                <p id="profile-handle">@username</p>
+                            </div>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <div class="stat-value" id="following-count">0</div>
+                                <div class="stat-label">Following</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="followers-count">0</div>
+                                <div class="stat-label">Followers</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="posts-count">0</div>
+                                <div class="stat-label">Posts</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="trends-card">
+                        <h3>Trends for you</h3>
+                        <div class="trend-item">
+                            <div class="trend-name">#JavaScript</div>
+                            <div class="trend-count">15.2K posts</div>
+                        </div>
+                        <div class="trend-item">
+                            <div class="trend-name">#WebDevelopment</div>
+                            <div class="trend-count">8.7K posts</div>
+                        </div>
+                        <div class="trend-item">
+                            <div class="trend-name">#ReactJS</div>
+                            <div class="trend-count">12.4K posts</div>
+                        </div>
+                        <div class="trend-item">
+                            <div class="trend-name">#NodeJS</div>
+                            <div class="trend-count">9.3K posts</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="feed">
+                    <div class="post-form">
+                        <textarea class="post-input" placeholder="What's happening?" id="post-content"></textarea>
+                        <div class="post-media-preview" id="media-preview" style="display: none;">
+                            <button class="remove-media" id="remove-media">&times;</button>
+                            <img id="media-preview-img" src="" alt="Preview">
+                        </div>
+                        <div class="post-actions">
+                            <div>
+                                <input type="file" id="media-upload" accept="image/*" style="display: none;">
+                                <i class="far fa-image" id="upload-media-btn"></i>
+                                <i class="fas fa-film"></i>
+                                <i class="far fa-chart-bar"></i>
+                                <i class="far fa-smile"></i>
+                            </div>
+                            <button class="post-btn" id="create-post" disabled>Post</button>
+                        </div>
+                    </div>
+                    
+                    <div id="posts-container">
+                    </div>
+                </div>
+                
+                <div class="suggestions">
+                    <div class="suggestions-card">
+                        <h3>Who to follow</h3>
+                        <div id="suggestions-container">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="search-page" id="search-page">
+                <div class="search-header">
+                    <input type="text" class="search-input" placeholder="Search users or keywords" id="search-input">
+                </div>
+                
+                <div class="suggestions-card" id="search-results">
+                    <h3>Search Results</h3>
+                    <div id="search-results-container">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="notifications-page" id="notifications-page">
+                <h2>Notifications</h2>
+                <div id="notifications-container">
+                </div>
+            </div>
+            
+            <div class="messages-page" id="messages-page">
+                <div class="messages-container">
+                    <div class="conversations-list">
+                        <h2>Messages</h2>
+                        <div id="conversations-container">
+                        </div>
+                    </div>
+                    <div class="chat-area" id="chat-area">
+                        <div class="chat-header">
+                            <span id="chat-user-name">Select a conversation</span>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="message-input" placeholder="Type a message...">
+                            <button id="send-message-btn"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="profile-page" id="profile-page">
+                <div class="profile-header-section">
+                    <button class="back-btn" id="back-to-home"><i class="fas fa-arrow-left"></i></button>
+                    <div class="profile-header-info">
+                        <div class="profile-avatar-large" id="profile-avatar-large">U</div>
+                        <div>
+                            <h2 id="profile-name-large">User Name</h2>
+                            <p id="profile-handle-large">@username</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-stats-section">
+                    <div class="stat">
+                        <div class="stat-value" id="profile-following">0</div>
+                        <div class="stat-label">Following</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="profile-followers">0</div>
+                        <div class="stat-label">Followers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="profile-posts">0</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                </div>
+                <div class="message-btn-container">
+                    <button class="message-user-btn" id="message-user-btn">Message</button>
+                </div>
+                <div id="profile-posts-container">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="backend.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
